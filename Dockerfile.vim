@@ -1,4 +1,4 @@
-# Dockerfile.layer — VSCode + CLI tools layer for airgapped RunAI pods
+# Dockerfile.vim — VSCode + CLI tools layer for airgapped RunAI pods
 #
 # BEFORE BUILDING: Run bash prep.sh on a connected machine to populate:
 #   vsix/        — VSCode extension files
@@ -11,7 +11,7 @@
 #   which code-server code 2>/dev/null
 #
 # BUILD:
-#   docker build -f Dockerfile.layer \
+#   docker build -f Dockerfile.vim \
 #     --build-arg VSCODE_USER_DATA_DIR=/home/jensen/.local/share/code-server \
 #     --build-arg CODE_BIN=code-server \
 #     --build-arg PYTHON_VERSION=3.12 \
@@ -39,8 +39,8 @@ RUN mkdir -p /usr/local/share/fonts/JetBrainsMonoNF \
 RUN mkdir -p "${VSCODE_USER_DATA_DIR}/Machine" \
              "${VSCODE_USER_DATA_DIR}/User" \
              "${VSCODE_USER_DATA_DIR}/extensions"
-COPY config/settings.json    ${VSCODE_USER_DATA_DIR}/Machine/settings.json
-COPY config/keybindings.json ${VSCODE_USER_DATA_DIR}/User/keybindings.json
+COPY config/vim/settings.json    ${VSCODE_USER_DATA_DIR}/Machine/settings.json
+COPY config/vim/keybindings.json ${VSCODE_USER_DATA_DIR}/User/keybindings.json
 RUN chown -R jensen /home/jensen/ 2>/dev/null || true
 
 # ── VSCode extensions (offline install) ──────────────────────────────────────
@@ -65,4 +65,5 @@ COPY tools/wheels/ /tmp/wheels/
 RUN uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" marimo \
   && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" 'harlequin[postgres,sqlite]' \
   && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" posting \
+  && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" 'dvc[http]' \
   && rm -rf /tmp/tools /tmp/wheels
