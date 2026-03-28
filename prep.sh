@@ -381,7 +381,10 @@ python3 -m pip download $_PIP_FLAGS 'harlequin[postgres,sqlite]'
 echo "  posting"
 python3 -m pip download $_PIP_FLAGS posting
 echo "  dvc[http]"
-python3 -m pip download $_PIP_FLAGS 'dvc[http]'
+# hydra-core (a dvc dep) requires antlr4-python3-runtime==4.9.* which is
+# source-only on PyPI. Build the wheel first so --only-binary :all: can find it.
+python3 -m pip wheel 'antlr4-python3-runtime==4.9.3' --no-deps -w tools/wheels/
+python3 -m pip download $_PIP_FLAGS --find-links tools/wheels/ 'dvc[http]'
 unset _PIP_FLAGS
 
 # ── Write versions.lock ───────────────────────────────────────────────────────
