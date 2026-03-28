@@ -40,6 +40,7 @@
   "editor.lineNumbers": "relative",
 
   // ── Pylance / Python LSP ────────────────────────────────────────
+  "python.defaultInterpreterPath": "python3",
   "python.analysis.typeCheckingMode": "basic",
   "python.analysis.inlayHints.variableTypes": true,
   "python.analysis.inlayHints.functionReturnTypes": true,
@@ -73,6 +74,7 @@
   "errorLens.enabledDiagnosticLevels": ["error", "warning"],
   "errorLens.followCursor": "allLines",
   "errorLens.delay": 300,
+  "autoDocstring.docstringFormat": "numpy",
 
   // ── Vim (Strategy A — vscodevim) ────────────────────────────────
   "vim.leader": "<space>",
@@ -204,8 +206,15 @@
 
   // ── Jupyter ─────────────────────────────────────────────────────
   "jupyter.interactiveWindow.textEditor.executeSelection": true,
+  "jupyter.askForKernelRestart": false,
   "notebook.lineNumbers": "on",
   "notebook.output.scrolling": true,
+
+  // ── Marimo ──────────────────────────────────────────────────────
+  "marimo.marimoPath": "/root/.local/bin/marimo",
+
+  // ── DVC ─────────────────────────────────────────────────────────
+  "dvc.dvcPath": "/root/.local/bin/dvc",
 
   // ── GitLens (minimal, just blame) ───────────────────────────────
   "gitlens.currentLine.enabled": true,

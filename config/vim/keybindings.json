@@ -9,8 +9,5 @@
   { "key": "shift+h", "command": "workbench.action.previousEditor",
     "when": "vim.active && vim.mode != 'Insert' && editorFocus" },
   { "key": "shift+l", "command": "workbench.action.nextEditor",
-    "when": "vim.active && vim.mode != 'Insert' && editorFocus" },
-
-  // WhichKey trigger from non-vim context
-  { "key": "alt+space", "command": "whichkey.show", "when": "editorTextFocus" }
+    "when": "vim.active && vim.mode != 'Insert' && editorFocus" }
 ]
