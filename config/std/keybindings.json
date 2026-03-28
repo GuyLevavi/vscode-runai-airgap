@@ -1,0 +1,8 @@
+[
+  // New terminal — browser-safe (no Alt+anything)
+  { "key": "ctrl+shift+`", "command": "workbench.action.terminal.new" },
+
+  // Focus explorer — browser-safe
+  { "key": "ctrl+shift+e", "command": "workbench.view.explorer",
+    "when": "!inputFocus" }
+]
