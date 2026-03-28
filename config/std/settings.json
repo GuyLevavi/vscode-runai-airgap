@@ -113,6 +113,11 @@
   // ── DVC ──────────────────────────────────────────────────────
   "dvc.dvcPath": "/root/.local/bin/dvc",
 
+  // ── Terminal — PATH and shell ──────────────────────────────────
+  "terminal.integrated.env.linux": {
+    "PATH": "/root/.local/bin:${env:PATH}"
+  },
+
   // ── GitLens (minimal, just blame) ────────────────────────────
   "gitlens.currentLine.enabled": true,
   "gitlens.hovers.currentLine.over": "line",

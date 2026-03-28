@@ -43,6 +43,14 @@ COPY config/vim/settings.json    ${VSCODE_USER_DATA_DIR}/Machine/settings.json
 COPY config/vim/keybindings.json ${VSCODE_USER_DATA_DIR}/User/keybindings.json
 RUN chown -R jensen /home/jensen/ 2>/dev/null || true
 
+# ── Shell configuration ───────────────────────────────────────────────────────
+COPY shell/.zshrc    /root/.zshrc
+COPY shell/starship.toml /root/.config/starship/starship.toml
+RUN  mkdir -p /home/jensen/.config/starship \
+  && cp /root/.zshrc /home/jensen/.zshrc \
+  && cp /root/.config/starship/starship.toml /home/jensen/.config/starship/starship.toml \
+  && { chown -R jensen /home/jensen/ 2>/dev/null || true; }
+
 # ── VSCode extensions (offline install) ──────────────────────────────────────
 COPY vsix/ /tmp/vsix/
 RUN for vsix in /tmp/vsix/*.vsix; do \
