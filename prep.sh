@@ -167,6 +167,11 @@ download_vsix tamasfe even-better-toml
 download_vsix mechatroner rainbow-csv
 download_vsix ms-toolsai jupyter
 download_vsix marimo-team vscode-marimo
+download_vsix iterative dvc
+download_vsix ms-toolsai vscode-jupyter-powertoys
+download_vsix njpwerner autodocstring
+download_vsix mhutchie git-graph
+download_vsix ms-python mypy-type-checker
 
 # ── JetBrainsMono Nerd Font ───────────────────────────────────────────────────
 echo "==> JetBrainsMono Nerd Font v${NERD_FONTS_VERSION}"
@@ -375,6 +380,8 @@ python3 -m pip download $_PIP_FLAGS 'harlequin[postgres,sqlite]'
 
 echo "  posting"
 python3 -m pip download $_PIP_FLAGS posting
+echo "  dvc[http]"
+python3 -m pip download $_PIP_FLAGS 'dvc[http]'
 unset _PIP_FLAGS
 
 # ── Write versions.lock ───────────────────────────────────────────────────────
