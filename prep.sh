@@ -167,7 +167,7 @@ download_vsix tamasfe even-better-toml
 download_vsix mechatroner rainbow-csv
 download_vsix ms-toolsai jupyter
 download_vsix marimo-team vscode-marimo
-download_vsix iterative dvc
+download_vsix lakefs lakefs-dvc
 download_vsix ms-toolsai vscode-jupyter-powertoys
 download_vsix njpwerner autodocstring
 download_vsix mhutchie git-graph
