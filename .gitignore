@@ -1,0 +1,12 @@
+# Downloaded artifacts — populated by prep.sh, not tracked in git
+vsix/*.vsix
+fonts/*.ttf
+tools/*
+!tools/.gitkeep
+tools/wheels/
+tools/debs/
+
+# Temp
+*.tar.gz
+*.zip
+*.tbz
