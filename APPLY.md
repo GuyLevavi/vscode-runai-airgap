@@ -1,11 +1,17 @@
 # Applying changes to an existing repo
 
-This tarball contains source files only (no downloaded artifacts).
-Overlay it onto your existing repo — existing `fonts/`, `tools/`, `vsix/` are untouched.
+This tarball contains all source files plus the new/changed VSIXes.
+`fonts/` and `tools/` are not included — those already exist in your repo and are unchanged.
 
 ```bash
 cd /path/to/your-repo
 tar -xzf /path/to/vscode-inject-source.tar.gz
+
+# Remove the old extensions that were replaced or dropped:
+rm -f vsix/vscodevim.vim.vsix
+rm -f vsix/VSpaceCode.whichkey.vsix
+rm -f vsix/usernamehw.errorlens.vsix
+rm -f vsix/ms-python.mypy-type-checker.vsix
 ```
 
 ---
