@@ -85,7 +85,9 @@
   ],
   "editor.semanticHighlighting.enabled": true,
 
-  // ── Ruff ──────────────────────────────────────────────────────
+  // ── Per-language formatters ───────────────────────────────────
+  // formatOnSave is set per-language only; a global formatOnSave: true
+  // fires before Ruff's LSP initializes and causes "cannot format" errors.
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
@@ -94,9 +96,29 @@
       "source.organizeImports.ruff": "explicit"
     }
   },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.formatOnSave": true
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml",
+    "editor.formatOnSave": true
+  },
 
   // ── AutoDocstring ─────────────────────────────────────────────
   "autoDocstring.docstringFormat": "numpy",
+
+  // ── YAML (general formatting, no schema assumptions) ──────────
+  "yaml.format.enable": true,
+  "yaml.schemas": {},
 
   // ── Editor QoL ────────────────────────────────────────────────
   "editor.wordWrap": "off",
@@ -105,13 +127,6 @@
   "editor.inlineSuggest.enabled": true,
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
-  "editor.formatOnSave": true,
-
-  // ── YAML / K8s ────────────────────────────────────────────────
-  "yaml.schemas": {
-    "kubernetes": "*.yaml"
-  },
-  "yaml.format.enable": true,
 
   // ── Jupyter ───────────────────────────────────────────────────
   "jupyter.interactiveWindow.textEditor.executeSelection": true,
