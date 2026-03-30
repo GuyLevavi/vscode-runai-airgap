@@ -150,18 +150,20 @@ trap 'rm -rf "$TMP"' EXIT
 
 # ── VSIXes ────────────────────────────────────────────────────────────────────
 echo "==> VSIXes"
-download_vsix vscodevim vim
-download_vsix VSpaceCode whichkey
 download_vsix eamodio gitlens
 download_vsix charliermarsh ruff
 download_vsix ms-python python
 # Note: vscode-pylance is not on open-vsx.org (Microsoft proprietary).
 # If your RunAI image uses Microsoft's vscode-server binary (not code-server),
 # download Pylance manually from marketplace.visualstudio.com and add it to vsix/.
-download_vsix usernamehw errorlens
+download_vsix detachhead basedpyright
 download_vsix oderwat indent-rainbow
+# Themes
 download_vsix catppuccin catppuccin-vsc
 download_vsix catppuccin catppuccin-vsc-icons
+download_vsix jdinhlife gruvbox
+download_vsix sainnhe everforest
+download_vsix enkia tokyo-night
 download_vsix redhat vscode-yaml
 download_vsix tamasfe even-better-toml
 download_vsix mechatroner rainbow-csv
@@ -171,7 +173,6 @@ download_vsix lakefs lakefs-dvc
 download_vsix ms-toolsai vscode-jupyter-powertoys
 download_vsix njpwerner autodocstring
 download_vsix mhutchie git-graph
-download_vsix ms-python mypy-type-checker
 
 # ── JetBrainsMono Nerd Font ───────────────────────────────────────────────────
 echo "==> JetBrainsMono Nerd Font v${NERD_FONTS_VERSION}"

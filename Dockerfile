@@ -1,4 +1,4 @@
-# Dockerfile.vim — VSCode + CLI tools layer for airgapped RunAI pods
+# Dockerfile — VSCode + CLI tools layer for airgapped RunAI pods
 #
 # BEFORE BUILDING: Run bash prep.sh on a connected machine to populate:
 #   vsix/        — VSCode extension files
@@ -11,7 +11,7 @@
 #   which code-server code 2>/dev/null
 #
 # BUILD:
-#   docker build -f Dockerfile.vim \
+#   docker build \
 #     --build-arg VSCODE_USER_DATA_DIR=/home/jensen/.local/share/code-server \
 #     --build-arg CODE_BIN=code-server \
 #     --build-arg PYTHON_VERSION=3.12 \
@@ -26,6 +26,10 @@ ARG CODE_BIN=code-server
 # Must match base image Python version (same as TARGET_PYTHON used in prep.sh)
 ARG PYTHON_VERSION=3.12
 
+# ── Shell prerequisites ────────────────────────────────────────────────────────
+RUN apt-get update -qq && apt-get install -y --no-install-recommends zsh \
+  && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 # ── Font ──────────────────────────────────────────────────────────────────────
 # fc-cache registers fonts for server-side apps; skipped silently if fontconfig
 # absent (VSCode terminal renders fonts client-side in the browser anyway).
@@ -39,17 +43,15 @@ RUN mkdir -p /usr/local/share/fonts/JetBrainsMonoNF \
 RUN mkdir -p "${VSCODE_USER_DATA_DIR}/Machine" \
              "${VSCODE_USER_DATA_DIR}/User" \
              "${VSCODE_USER_DATA_DIR}/extensions"
-COPY config/vim/settings.json    ${VSCODE_USER_DATA_DIR}/Machine/settings.json
-COPY config/vim/keybindings.json ${VSCODE_USER_DATA_DIR}/User/keybindings.json
+COPY config/settings.json    ${VSCODE_USER_DATA_DIR}/Machine/settings.json
+COPY config/keybindings.json ${VSCODE_USER_DATA_DIR}/User/keybindings.json
 RUN chown -R jensen /home/jensen/ 2>/dev/null || true
 
 # ── Shell configuration ───────────────────────────────────────────────────────
-COPY shell/.zshrc    /root/.zshrc
-COPY shell/starship.toml /root/.config/starship/starship.toml
-RUN  mkdir -p /home/jensen/.config/starship \
-  && cp /root/.zshrc /home/jensen/.zshrc \
-  && cp /root/.config/starship/starship.toml /home/jensen/.config/starship/starship.toml \
-  && { chown -R jensen /home/jensen/ 2>/dev/null || true; }
+RUN mkdir -p /home/jensen/.config/starship
+COPY shell/.zshrc            /home/jensen/.zshrc
+COPY shell/starship.toml     /home/jensen/.config/starship/starship.toml
+RUN chown -R jensen /home/jensen/.zshrc /home/jensen/.config/starship 2>/dev/null || true
 
 # ── VSCode extensions (offline install) ──────────────────────────────────────
 COPY vsix/ /tmp/vsix/
@@ -67,8 +69,11 @@ COPY tools/ /tmp/tools/
 RUN find /tmp/tools -maxdepth 1 -type f ! -name versions.lock -exec install -m 0755 {} /usr/local/bin/ \;
 
 # ── Python wheel tools ────────────────────────────────────────────────────────
-# uv installed above to /usr/local/bin; runs as root → tools go to /root/.local/bin
-ENV PATH="/usr/local/bin:/root/.local/bin:$PATH"
+# UV_TOOL_BIN_DIR puts wrapper scripts in /usr/local/bin (world-accessible).
+# UV_TOOL_DIR puts venvs in /usr/local/lib/uv/tools (not under /root).
+ENV UV_TOOL_BIN_DIR=/usr/local/bin
+ENV UV_TOOL_DIR=/usr/local/lib/uv/tools
+ENV PATH="/usr/local/bin:$PATH"
 COPY tools/wheels/ /tmp/wheels/
 RUN uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" marimo \
   && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" 'harlequin[postgres,sqlite]' \

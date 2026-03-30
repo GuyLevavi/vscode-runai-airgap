@@ -1,0 +1,135 @@
+{
+  // ── Layout ────────────────────────────────────────────────────
+  "workbench.activityBar.location": "default",
+  "workbench.statusBar.visible": true,
+  "breadcrumbs.enabled": true,
+  "editor.minimap.enabled": false,
+  "editor.lineNumbers": "on",
+  "editor.scrollbar.vertical": "auto",
+  "editor.scrollbar.horizontal": "auto",
+  "editor.overviewRulerBorder": false,
+  "editor.renderLineHighlight": "line",
+  "editor.glyphMargin": true,
+  "git.decorations.enabled": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.py": "${capture}.pyc",
+    "pyproject.toml": "poetry.lock, .python-version, setup.cfg, setup.py"
+  },
+
+  // ── Font ──────────────────────────────────────────────────────
+  "editor.fontFamily": "JetBrainsMono Nerd Font Mono, JetBrainsMono NF, JetBrains Mono, Cascadia Code, monospace",
+  "editor.fontSize": 14,
+  "editor.fontLigatures": true,
+  "editor.lineHeight": 1.65,
+  "editor.letterSpacing": 0.3,
+
+  // ── Terminal font + shell ──────────────────────────────────────
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font Mono, JetBrainsMono NF, monospace",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.lineHeight": 1.2,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.gpuAcceleration": "on",
+  "terminal.integrated.defaultProfile.linux": "zsh",
+
+  // ── Theme ─────────────────────────────────────────────────────
+  // Available: Catppuccin Mocha, Gruvbox Dark Hard, Everforest Dark,
+  //            Tokyo Night, Tokyo Night Storm, Tokyo Night Moon
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "workbench.iconTheme": "catppuccin-mocha",
+
+  // ── No italics (applied across all themes) ────────────────────
+  "editor.tokenColorCustomizations": {
+    "[*]": {
+      "textMateRules": [
+        {
+          "scope": [
+            "comment",
+            "keyword",
+            "storage.type",
+            "storage.modifier",
+            "variable.language",
+            "entity.name.type",
+            "entity.other.inherited-class",
+            "support.type",
+            "support.class"
+          ],
+          "settings": { "fontStyle": "" }
+        }
+      ]
+    }
+  },
+
+  // ── Cursor ────────────────────────────────────────────────────
+  "editor.cursorBlinking": "blink",
+  "editor.cursorSmoothCaretAnimation": "off",
+
+  // ── Python + basedpyright ─────────────────────────────────────
+  "python.defaultInterpreterPath": "python3",
+  "basedpyright.analysis.typeCheckingMode": "standard",
+  "basedpyright.analysis.inlayHints.variableTypes": true,
+  "basedpyright.analysis.inlayHints.functionReturnTypes": true,
+  "basedpyright.analysis.inlayHints.callArgumentNames": "all",
+  "basedpyright.analysis.inlayHints.pytestParameters": true,
+  "basedpyright.analysis.autoImportCompletions": true,
+  "basedpyright.analysis.indexing": true,
+  "basedpyright.analysis.packageIndexDepths": [
+    { "name": "torch",       "depth": 5 },
+    { "name": "torchvision", "depth": 4 },
+    { "name": "lightning",   "depth": 4 },
+    { "name": "cv2",         "depth": 3 },
+    { "name": "mlflow",      "depth": 3 },
+    { "name": "fastapi",     "depth": 4 },
+    { "name": "sqlalchemy",  "depth": 3 },
+    { "name": "dagshub",     "depth": 3 }
+  ],
+  "editor.semanticHighlighting.enabled": true,
+
+  // ── Ruff ──────────────────────────────────────────────────────
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  // ── AutoDocstring ─────────────────────────────────────────────
+  "autoDocstring.docstringFormat": "numpy",
+
+  // ── Editor QoL ────────────────────────────────────────────────
+  "editor.wordWrap": "off",
+  "files.trimTrailingWhitespace": true,
+  "editor.suggest.preview": true,
+  "editor.inlineSuggest.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.formatOnSave": true,
+
+  // ── YAML / K8s ────────────────────────────────────────────────
+  "yaml.schemas": {
+    "kubernetes": "*.yaml"
+  },
+  "yaml.format.enable": true,
+
+  // ── Jupyter ───────────────────────────────────────────────────
+  "jupyter.interactiveWindow.textEditor.executeSelection": true,
+  "jupyter.askForKernelRestart": false,
+  "notebook.cellToolbarLocation": { "default": "right" },
+  "notebook.formatOnSave.enabled": true,
+  "notebook.lineNumbers": "on",
+  "notebook.output.scrolling": true,
+
+  // ── Marimo ────────────────────────────────────────────────────
+  "marimo.marimoPath": "/usr/local/bin/marimo",
+
+  // ── DVC ───────────────────────────────────────────────────────
+  "dvc.dvcPath": "/usr/local/bin/dvc",
+
+  // ── GitLens (minimal — inline blame only) ─────────────────────
+  "gitlens.currentLine.enabled": true,
+  "gitlens.hovers.currentLine.over": "line",
+  "gitlens.codeLens.enabled": false,
+  "gitlens.statusBar.enabled": false
+}
