@@ -1,8 +1,22 @@
 {
-  // ── Layout ────────────────────────────────────────────────────
-  "workbench.activityBar.location": "default",
+  // ── Workbench layout — minimal, useful ───────────────────────
+  "workbench.activityBar.location": "top",
   "workbench.statusBar.visible": true,
+  "workbench.tips.enabled": false,
+  "workbench.startupEditor": "none",
+  "workbench.editor.tabSizing": "shrink",
+  "window.commandCenter": false,
   "breadcrumbs.enabled": true,
+
+  // ── Explorer ─────────────────────────────────────────────────
+  "explorer.openEditors.visible": 0,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.py": "${capture}.pyc",
+    "pyproject.toml": "poetry.lock, .python-version, setup.cfg, setup.py"
+  },
+
+  // ── Editor chrome ─────────────────────────────────────────────
   "editor.minimap.enabled": false,
   "editor.lineNumbers": "on",
   "editor.scrollbar.vertical": "auto",
@@ -10,12 +24,13 @@
   "editor.overviewRulerBorder": false,
   "editor.renderLineHighlight": "line",
   "editor.glyphMargin": true,
+  "editor.lightbulb.enabled": "off",
+  "editor.scrollBeyondLastLine": false,
+  "editor.guides.indentation": false,
+
+  // ── Git ───────────────────────────────────────────────────────
   "git.decorations.enabled": false,
-  "explorer.fileNesting.enabled": true,
-  "explorer.fileNesting.patterns": {
-    "*.py": "${capture}.pyc",
-    "pyproject.toml": "poetry.lock, .python-version, setup.cfg, setup.py"
-  },
+  "git.untrackedChanges": "hidden",
 
   // ── Font ──────────────────────────────────────────────────────
   "editor.fontFamily": "JetBrainsMono Nerd Font Mono, JetBrainsMono NF, JetBrains Mono, Cascadia Code, monospace",
@@ -64,8 +79,15 @@
   "editor.cursorBlinking": "blink",
   "editor.cursorSmoothCaretAnimation": "off",
 
-  // ── Python + basedpyright ─────────────────────────────────────
+  // ── Python — disable legacy formatters/linters (Ruff + basedpyright take over) ──
   "python.defaultInterpreterPath": "python3",
+  "python.formatting.provider": "none",
+  "python.linting.enabled": false,
+  "python.linting.mypyEnabled": false,
+  "python.linting.pylintEnabled": false,
+  "python.linting.flake8Enabled": false,
+
+  // ── basedpyright ──────────────────────────────────────────────
   "basedpyright.analysis.typeCheckingMode": "standard",
   "basedpyright.analysis.inlayHints.variableTypes": true,
   "basedpyright.analysis.inlayHints.functionReturnTypes": true,
@@ -85,9 +107,18 @@
   ],
   "editor.semanticHighlighting.enabled": true,
 
-  // ── Per-language formatters ───────────────────────────────────
-  // formatOnSave is set per-language only; a global formatOnSave: true
-  // fires before Ruff's LSP initializes and causes "cannot format" errors.
+  // ── Ruff — formatting + linting for Python ────────────────────
+  // Ruff owns: formatting, import sorting, style/complexity lint (E/W/F/I/B/UP).
+  // Basedpyright owns: type errors. No duplication of type diagnostics by Ruff.
+  // formatOnSave per-language only — a global true fires before Ruff LSP starts.
+  "ruff.enable": true,
+  "ruff.organizeImports": true,
+  "ruff.fixAll": true,
+  // Suppress basedpyright rules that Ruff also covers to avoid duplicate squiggles:
+  "basedpyright.analysis.diagnosticSeverityOverrides": {
+    "reportUnusedImport": "none",
+    "reportUnusedVariable": "none"
+  },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
@@ -142,9 +173,27 @@
   // ── DVC ───────────────────────────────────────────────────────
   "dvc.dvcPath": "/usr/local/bin/dvc",
 
-  // ── GitLens (minimal — inline blame only) ─────────────────────
-  "gitlens.currentLine.enabled": true,
+  // ── GitLens (minimal — blame off, hover on demand) ───────────
+  "gitlens.currentLine.enabled": false,
+  "gitlens.hovers.currentLine.enabled": true,
   "gitlens.hovers.currentLine.over": "line",
   "gitlens.codeLens.enabled": false,
-  "gitlens.statusBar.enabled": false
+  "gitlens.statusBar.enabled": false,
+
+  // ── Error Lens ────────────────────────────────────────────────
+  "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+  "errorLens.followCursor": "allLines",
+  "errorLens.delay": 400,
+  "errorLens.fontStyleItalic": false,
+  "errorLens.messageMaxChars": 100,
+
+  // ── Spell checker ─────────────────────────────────────────────
+  "cSpell.language": "en",
+  "cSpell.enabledFileTypes": {
+    "python": true,
+    "markdown": true,
+    "yaml": true,
+    "toml": true,
+    "plaintext": false
+  }
 }

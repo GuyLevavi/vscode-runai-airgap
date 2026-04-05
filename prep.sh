@@ -103,6 +103,18 @@ download_vsix() {
     curl -fSL --retry 2 -o "$dest" "$url"
 }
 
+# Download a specific pinned version (use when latest breaks compat with the target VSCode)
+download_vsix_pinned() {
+    local publisher="$1" name="$2" version="$3"
+    local dest="vsix/${publisher}.${name}.vsix"
+    [[ -f "$dest" ]] && { echo "  skip: ${publisher}.${name}"; return 0; }
+    echo "  vsix (pinned ${version}): ${publisher}.${name}"
+    local url
+    url="$(curl -sL "https://open-vsx.org/api/${publisher}/${name}/${version}" \
+        | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['files']['download'])")"
+    curl -fSL --retry 2 -o "$dest" "$url"
+}
+
 # ── Versions ─────────────────────────────────────────────────────────────────
 echo "==> Resolving versions..."
 
@@ -129,6 +141,7 @@ YAZI_VERSION="${YAZI_VERSION:-$(gh_latest sxyazi/yazi 26.1.22)}"
 MC_VERSION="${MC_VERSION:-$(gh_latest minio/mc RELEASE.2025-08-13T08-35-41Z)}"
 FASTFETCH_VERSION="${FASTFETCH_VERSION:-$(gh_latest fastfetch-cli/fastfetch 2.59.0)}"
 OPENCODE_VERSION="${OPENCODE_VERSION:-$(gh_latest sst/opencode 1.3.2)}"
+PODMAN_VERSION="${PODMAN_VERSION:-$(gh_latest containers/podman 5.8.1)}"
 NERD_FONTS_VERSION="${NERD_FONTS_VERSION:-$(gh_latest ryanoasis/nerd-fonts 3.3.0)}"
 # Target Python version for wheel downloads — must match the base image's Python.
 # Override with: TARGET_PYTHON=3.11 bash prep.sh
@@ -136,7 +149,7 @@ TARGET_PYTHON="${TARGET_PYTHON:-3.12}"
 
 echo ""
 echo "Versions:"
-for v in STARSHIP FZF BAT EZA RIPGREP FD ZOXIDE LAZYGIT DELTA UV GLAB JFROG_CLI OC K9S HELM LAZYDOCKER BTOP LNAV GLOW YAZI MC FASTFETCH OPENCODE NERD_FONTS; do
+for v in STARSHIP FZF BAT EZA RIPGREP FD ZOXIDE LAZYGIT DELTA UV GLAB JFROG_CLI OC K9S HELM LAZYDOCKER BTOP LNAV GLOW YAZI MC FASTFETCH OPENCODE PODMAN NERD_FONTS; do
     var="${v}_VERSION"
     printf "  %-16s %s\n" "$v" "${!var}"
 done
@@ -157,7 +170,10 @@ download_vsix ms-python python
 # If your RunAI image uses Microsoft's vscode-server binary (not code-server),
 # download Pylance manually from marketplace.visualstudio.com and add it to vsix/.
 download_vsix detachhead basedpyright
+# errorlens 3.26.0 pinned — 3.27.0+ requires VSCode ^1.107.0
+download_vsix_pinned usernamehw errorlens 3.26.0
 download_vsix oderwat indent-rainbow
+download_vsix streetsidesoftware code-spell-checker
 # Themes
 download_vsix catppuccin catppuccin-vsc
 download_vsix catppuccin catppuccin-vsc-icons
@@ -168,6 +184,8 @@ download_vsix redhat vscode-yaml
 download_vsix tamasfe even-better-toml
 download_vsix mechatroner rainbow-csv
 download_vsix ms-toolsai jupyter
+# vscode-jupyter-renderers: not on open-vsx (Microsoft-only); plot rendering
+# is bundled into ms-toolsai.jupyter in modern versions — no separate install needed.
 download_vsix marimo-team vscode-marimo
 download_vsix lakefs lakefs-dvc
 download_vsix ms-toolsai vscode-jupyter-powertoys
@@ -363,6 +381,14 @@ tool_exists opencode || {
     tar -xzf "$TMP/opencode.tar.gz" -C "$TMP" && cp "$TMP/opencode" tools/opencode
 }
 
+# podman (remote static binary — single binary, no daemon needed)
+tool_exists podman || {
+    fetch "$TMP/podman.tar.gz" \
+        "https://github.com/containers/podman/releases/download/v${PODMAN_VERSION}/podman-remote-static-linux_amd64.tar.gz"
+    tar -xzf "$TMP/podman.tar.gz" -C "$TMP"
+    cp "$TMP/bin/podman-remote-static-linux_amd64" tools/podman
+}
+
 # Make all tools executable
 chmod +x tools/* 2>/dev/null || true
 
@@ -381,11 +407,7 @@ python3 -m pip download $_PIP_FLAGS 'harlequin[postgres,sqlite]'
 
 echo "  posting"
 python3 -m pip download $_PIP_FLAGS posting
-echo "  dvc[http]"
-# hydra-core (a dvc dep) requires antlr4-python3-runtime==4.9.* which is
-# source-only on PyPI. Build the wheel first so --only-binary :all: can find it.
-python3 -m pip wheel 'antlr4-python3-runtime==4.9.3' --no-deps -w tools/wheels/
-python3 -m pip download $_PIP_FLAGS --find-links tools/wheels/ 'dvc[http]'
+# dvc: installed in base image — no wheels needed here
 unset _PIP_FLAGS
 
 # ── Write versions.lock ───────────────────────────────────────────────────────

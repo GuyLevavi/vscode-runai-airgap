@@ -75,8 +75,9 @@ ENV UV_TOOL_BIN_DIR=/usr/local/bin
 ENV UV_TOOL_DIR=/usr/local/lib/uv/tools
 ENV PATH="/usr/local/bin:$PATH"
 COPY tools/wheels/ /tmp/wheels/
-RUN uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" marimo \
+# marimo: installed into the global Python so extensions/plugins can find the interpreter.
+# dvc: provided by base image — not installed here.
+RUN python3 -m pip install --no-index --find-links /tmp/wheels marimo \
   && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" 'harlequin[postgres,sqlite]' \
   && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" posting \
-  && uv tool install --no-index --find-links /tmp/wheels --python "${PYTHON_VERSION}" 'dvc[http]' \
   && rm -rf /tmp/tools /tmp/wheels
