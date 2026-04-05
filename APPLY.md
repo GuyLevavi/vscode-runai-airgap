@@ -99,3 +99,42 @@ download_vsix enkia tokyo-night
 ```
 
 After editing, run `bash prep.sh` — existing artifacts are skipped, only new ones download.
+
+---
+
+## Nginx — exposing additional apps in the browser
+
+RunAI pods use a single nginx reverse proxy. Rather than adding one `location` block per
+app, add **one regex block** that covers any port dynamically:
+
+```nginx
+# Generic port proxy — /proxy/PORT/ → localhost:PORT/
+# Works for marimo, harlequin, jupyter, or any other app.
+location ~ ^/proxy/(?<port>\d+)(/.*)?$ {
+    proxy_pass         http://127.0.0.1:$port$2;
+    proxy_http_version 1.1;
+    proxy_set_header   Upgrade    $http_upgrade;
+    proxy_set_header   Connection "upgrade";
+    proxy_set_header   Host       $host;
+    proxy_read_timeout 86400;
+}
+```
+
+Add this block to `/opt/nginx.conf.template` alongside the existing code-server proxy
+(which is likely already there on port 8080 or 8081).
+
+Then start apps telling them their URL prefix:
+
+```bash
+# Marimo (accessible at https://<pod-url>/proxy/2718/)
+marimo edit --port 2718 --no-token --base-url /proxy/2718
+
+# Harlequin (accessible at https://<pod-url>/proxy/4444/)
+harlequin --port 4444 --base-url /proxy/4444
+
+# Jupyter (accessible at https://<pod-url>/proxy/8888/)
+jupyter lab --port 8888 --ServerApp.base_url=/proxy/8888/ --no-browser
+```
+
+The `Upgrade`/`Connection` headers are required for WebSocket apps (marimo, jupyter).
+`proxy_read_timeout 86400` prevents nginx from killing long-running notebook connections.
